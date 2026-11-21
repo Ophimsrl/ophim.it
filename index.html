@@ -349,8 +349,9 @@
     <section class="scena" data-nome="Crea, ordina, gestisci, vendi">
       <h2 class="solo-lettori">Crea, ordina, gestisci, vendi</h2>
       <div class="copia">
-        <p class="etichetta">Ristrategy, con Emme</p>
-        <p class="principale">Dentro c'è Emme, l'assistente che risponde sui prodotti delle compagnie e indica sempre il documento da cui prende la risposta.</p>
+        <p class="etichetta">Cosa lo rende diverso</p>
+        <p class="principale">Dal check-up del cliente alle coperture che gli mancano: la gap analysis nasce dal lavoro di ogni giorno.</p>
+        <p class="secondario">L'anagrafica si crea leggendo i documenti di polizza, senza ricopiare i dati a mano. E per ogni dubbio sui prodotti delle compagnie c'è Emme, l'assistente che indica sempre il documento da cui prende la risposta.</p>
         <a class="invito" href="https://ristrategy.it" target="_blank" rel="noopener">Scopri Ristrategy</a>
       </div>
       <p class="legale">OPHIM S.r.l. · Startup innovativa · Via Edmondo De Amicis 138, 65123 Pescara<br />P.IVA 02476450685 · Capitale sociale € 10.000 i.v. ·<a href="mailto:info@ophim.it">info@ophim.it</a> · <a href="privacy.html">Privacy e cookie</a></p>
@@ -634,6 +635,8 @@
       }
 
       const righe = scena.titolo();
+      // un titolo su più righe parte più in alto, per lasciare posto al testo che lo segue
+      if (!scena.icona && righe.length > 1) y = H * (righe.length > 2 ? 0.11 : 0.17);
       let corpo = Math.min(H * (basso ? 0.16 : 0.125), 140);
       const fonte = (c) => `700 ${c}px "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif`;
       b.font = fonte(corpo);
